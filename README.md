@@ -10,3 +10,155 @@ Ce que tu dis	Qui traite la demande	Délai estimé (OptiPlex)
 « Home, allume les lumières »	Moteur natif Home Assistant Assist (0 LLM)	~1 seconde
 « Jarvis chat, [question générale] »	Ollama direct (ministral-3:8b, ~100 tokens, sans OpenClaw)	~4 à 10 secondes
 « Jarvis chat, crée une automatisation… »	OpenClaw en arrière-plan (réponse immédiate « Je m'en occupe », puis annonce vocale Piper à la fin)	Annonce vocale dès que prêt
+
+
+
+
+
+
+
+
+
+
+
+outils :
+
+
+
+Python
+
+"""
+title: Home Assistant
+description: Lire les appareils, piloter une entite et creer des automatisations Home Assistant.
+"""
+
+import json
+import time
+import requests
+from pydantic import BaseModel, Field
+
+
+class Tools:
+    class Valves(BaseModel):
+        ha_url: str = Field(
+            default="http://192.168.1.94:8123",
+            description="URL locale de Home Assistant",
+        )
+        ha_token: str = Field(
+            default="",
+            description="Jeton d'acces longue duree Home Assistant",
+        )
+        media_player_entity: str = Field(
+            default="",
+            description="Optionnel : entite enceinte (ex: media_player.salon) pour l'annonce vocale Piper",
+        )
+
+    def __init__(self):
+        self.valves = self.Valves()
+
+    def _headers(self) -> dict:
+        return {
+            "Authorization": f"Bearer {self.valves.ha_token}",
+            "Content-Type": "application/json",
+        }
+
+    def lister_entites(self, filtre: str = "") -> str:
+        """
+        Liste les entites Home Assistant disponibles (entity_id, nom et etat).
+        A appeler avant de creer une automatisation pour connaitre les vrais identifiants.
+        :param filtre: Mot-cle optionnel pour filtrer (ex: light, salon, switch, sensor).
+        """
+        if not self.valves.ha_token:
+            return "Erreur : le jeton ha_token n'est pas renseigne dans les Valves de l'outil."
+        try:
+            r = requests.get(
+                f"{self.valves.ha_url}/api/states",
+                headers=self._headers(),
+                timeout=10,
+            )
+            r.raise_for_status()
+            mot = filtre.lower().strip()
+            lignes = []
+            for item in r.json():
+                eid = item.get("entity_id", "")
+                nom = item.get("attributes", {}).get("friendly_name", "")
+                etat = item.get("state", "")
+                if not mot or mot in eid.lower() or mot in nom.lower():
+                    lignes.append(f"{eid} ({nom}) = {etat}")
+            return "\n".join(lignes[:80]) if lignes else "Aucune entite trouvee."
+        except Exception as e:
+            return f"Erreur connexion Home Assistant : {e}"
+
+    def creer_automatisation(
+        self,
+        alias: str,
+        triggers_json: str,
+        actions_json: str,
+        conditions_json: str = "[]",
+    ) -> str:
+        """
+        Cree et active une automatisation Home Assistant puis envoie une notification de confirmation.
+        :param alias: Nom clair de l'automatisation.
+        :param triggers_json: Liste JSON des declencheurs HA (ex: '[{"trigger":"time","at":"22:00:00"}]').
+        :param actions_json: Liste JSON des actions HA (ex: '[{"action":"light.turn_off","target":{"entity_id":"light.salon"}}]').
+        :param conditions_json: Liste JSON optionnelle des conditions HA (par defaut '[]').
+        """
+        if not self.valves.ha_token:
+            return "Erreur : le jeton ha_token n'est pas renseigne dans les Valves de l'outil."
+        try:
+            triggers = json.loads(triggers_json) if isinstance(triggers_json, str) else triggers_json
+            actions = json.loads(actions_json) if isinstance(actions_json, str) else actions_json
+            conditions = json.loads(conditions_json) if isinstance(conditions_json, str) else conditions_json
+
+            auto_id = f"jarvis_{int(time.time())}"
+            payload = {
+                "id": auto_id,
+                "alias": alias,
+                "description": "Creee par Jarvis",
+                "triggers": triggers,
+                "conditions": conditions,
+                "actions": actions,
+                "mode": "single",
+            }
+            r = requests.post(
+                f"{self.valves.ha_url}/api/config/automation/config/{auto_id}",
+                headers=self._headers(),
+                json=payload,
+                timeout=15,
+            )
+            r.raise_for_status()
+
+            requests.post(
+                f"{self.valves.ha_url}/api/services/automation/reload",
+                headers=self._headers(),
+                json={},
+                timeout=10,
+            )
+
+            # Notification dans Home Assistant
+            requests.post(
+                f"{self.valves.ha_url}/api/services/persistent_notification/create",
+                headers=self._headers(),
+                json={
+                    "title": "Jarvis",
+                    "message": f"Automatisation creee et activee : {alias}",
+                },
+                timeout=10,
+            )
+
+            # Annonce vocale Piper si une enceinte est configuree
+            if self.valves.media_player_entity:
+                requests.post(
+                    f"{self.valves.ha_url}/api/services/tts/speak",
+                    headers=self._headers(),
+                    json={
+                        "entity_id": "tts.piper",
+                        "media_player_entity_id": self.valves.media_player_entity,
+                        "message": f"C'est bon, j'ai cree et active l'automatisation {alias}.",
+                    },
+                    timeout=10,
+                )
+
+            return f"Succes : automatisation '{alias}' (id: {auto_id}) creee et activee."
+        except Exception as e:
+            return f"Erreur creation automatisation : {e}"
