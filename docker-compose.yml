@@ -54,3 +54,13 @@ services:
       - TZ=Europe/Paris
       - PIPER_VOICE=fr_FR-siwis-medium
     restart: unless-stopped
+
+  openwakeword:
+    image: rhasspy/wyoming-openwakeword:latest
+    container_name: openwakeword
+    ports:
+      - "10400:10400"
+    volumes:
+      - /mnt/storage/openwakeword:/data
+    command: --preload-model 'ok_nabu' --preload-model 'hey_jarvis' --custom-model-dir /data
+    restart: unless-stopped
