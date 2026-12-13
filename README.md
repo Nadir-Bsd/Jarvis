@@ -162,3 +162,13 @@ class Tools:
             return f"Succes : automatisation '{alias}' (id: {auto_id}) creee et activee."
         except Exception as e:
             return f"Erreur creation automatisation : {e}"
+
+
+
+chez moi j'ai une ampoule (enki) qui n'est pas co a internet et il y a deux solution a ce probleme 
+
+Solution 1 : La connecter en Zigbee (la meilleure méthode, 100 % locale)Bonne nouvelle : la plupart des ampoules « Bluetooth » compatibles Enki (comme les ampoules Lexman vendues chez Leroy Merlin) possèdent en réalité deux puces : Bluetooth et Zigbee. Le Bluetooth sert juste à la piloter simplement au téléphone, mais son vrai protocole domotique est le Zigbee.   Pour la connecter directement à Home Assistant (sans avoir besoin de l'application ni d'une box Enki) :Il vous faut une clé USB Zigbee (comme une Sonoff Zigbee 3.0 USB Dongle ou une ConBee) branchée sur l'appareil qui fait tourner votre Home Assistant.   Dans Home Assistant, activez l'intégration ZHA (Zigbee Home Automation), qui est la plus simple pour débuter.   Supprimez l'ampoule de l'application Enki, puis réinitialisez-la (sur les Lexman, il faut généralement l'allumer et l'éteindre 6 fois de suite à l'interrupteur jusqu'à ce qu'elle clignote).   Lancez l'ajout d'appareil dans ZHA (Paramètres → Appareils et services → ZHA → Ajouter un appareil) : l'ampoule apparaîtra automatiquement.   
+
+Solution 2 : Passer par votre compte Enki (si vous avez une box Enki ou une ampoule Wi-Fi)Si votre ampoule est reliée à une box Enki (qui la connecte à Internet) ou s'il s'agit d'un modèle Wi-Fi (où le Bluetooth ne sert qu'au tout premier réglage), vous pouvez relier votre compte Enki à Home Assistant :   Enki n'est pas intégré par défaut dans Home Assistant, mais il existe une intégration communautaire Enki (enki-integration-hass) disponible via HACS (la boutique communautaire d'extensions).Une fois téléchargée et Home Assistant redémarré, allez dans Paramètres → Appareils et services → Ajouter une intégration → Enki.Connectez-vous avec vos identifiants Enki : vos appareils déjà configurés dans l'application apparaîtront dans Home Assistant.
+
+<img width="1878" height="1315" alt="image" src="https://github.com/user-attachments/assets/58f27883-fc6a-487f-9e8a-d7123aeab979" />
