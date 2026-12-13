@@ -1,0 +1,56 @@
+services:
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    container_name: homeassistant
+    network_mode: host
+    volumes:
+      - /mnt/storage/homeassistant:/config
+      - /etc/localtime:/etc/localtime:ro
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - /mnt/storage/ollama:/root/.ollama
+    environment:
+      - OLLAMA_CONTEXT_LENGTH=32768
+      - OLLAMA_MAX_LOADED_MODELS=1
+      - OLLAMA_KEEP_ALIVE=30m
+      - OLLAMA_FLASH_ATTENTION=1
+      - OLLAMA_KV_CACHE_TYPE=q8_0
+      - OLLAMA_NUM_PARALLEL=1
+    devices:
+      - /dev/dri:/dev/dri
+    restart: unless-stopped
+
+  whisper:
+    image: lscr.io/linuxserver/faster-whisper:latest
+    container_name: whisper
+    ports:
+      - "10300:10300"
+    volumes:
+      - /mnt/storage/whisper:/config
+    environment:
+      - PUID=1001
+      - PGID=1001
+      - TZ=Europe/Paris
+      - WHISPER_MODEL=small-int8
+      - WHISPER_LANG=fr
+    restart: unless-stopped
+
+  piper:
+    image: lscr.io/linuxserver/piper:latest
+    container_name: piper
+    ports:
+      - "10200:10200"
+    volumes:
+      - /mnt/storage/piper:/config
+    environment:
+      - PUID=1001
+      - PGID=1001
+      - TZ=Europe/Paris
+      - PIPER_VOICE=fr_FR-siwis-medium
+    restart: unless-stopped
