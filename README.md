@@ -171,4 +171,10 @@ Solution 1 : La connecter en Zigbee (la meilleure méthode, 100 % locale)Bonne n
 
 Solution 2 : Passer par votre compte Enki (si vous avez une box Enki ou une ampoule Wi-Fi)Si votre ampoule est reliée à une box Enki (qui la connecte à Internet) ou s'il s'agit d'un modèle Wi-Fi (où le Bluetooth ne sert qu'au tout premier réglage), vous pouvez relier votre compte Enki à Home Assistant :   Enki n'est pas intégré par défaut dans Home Assistant, mais il existe une intégration communautaire Enki (enki-integration-hass) disponible via HACS (la boutique communautaire d'extensions).Une fois téléchargée et Home Assistant redémarré, allez dans Paramètres → Appareils et services → Ajouter une intégration → Enki.Connectez-vous avec vos identifiants Enki : vos appareils déjà configurés dans l'application apparaîtront dans Home Assistant.
 
+
+
+
+
+Étape 1 : Récupérer votre « Code utilisateur » sur le téléphone   Ouvrez votre application Tuya Smart (ou Smart Life).   Allez dans l'onglet Moi (en bas à droite), puis touchez la roue crantée ⚙️ en haut à droite.   Entrez dans Compte et sécurité (Account and Security).   Tout en bas, notez votre Code utilisateur (User Code).   Étape 2 : Ajouter l'intégration dans Home Assistant   (L'idéal est d'ouvrir Home Assistant sur un ordinateur ou une tablette afin de pouvoir scanner le QR code avec votre téléphone.)   Allez dans Paramètres → Appareils et services.Cliquez sur + Ajouter une intégration (en bas à droite) et cherchez Tuya.Saisissez votre Code utilisateur et validez : un QR code s'affiche à l'écran.Étape 3 : Scanner le QR code   Revenez sur l'écran d'accueil de l'application Tuya Smart / Smart Life.   Touchez le + en haut à droite, puis choisissez Scanner.   Scannez le QR code affiché sur Home Assistant et confirmez la connexion.   
+
 <img width="1878" height="1315" alt="image" src="https://github.com/user-attachments/assets/58f27883-fc6a-487f-9e8a-d7123aeab979" />
