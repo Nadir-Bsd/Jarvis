@@ -7,9 +7,10 @@ archi :
 2. **Domotique & Voix**	**Home Assistant**	Le chef d'orchestre qui centralise vos objets connectés (lampes, capteurs, automatisations) et gère Assist.
 	**Whisper**	Les oreilles : transforme votre voix en texte.
 	**Piper**	La bouche : lit les réponses à voix haute.
-3. **Vos Fichiers**	**Immich** (ou PhotoPrism)	Votre photothèque façon Google Photos : stocke et indexe vos photos (visages, lieux, recherche par contenu).
+    **wyoming-satellite** : ecoute en continue.
+4. **Vos Fichiers**	**Immich** (ou PhotoPrism)	Votre photothèque façon Google Photos : stocke et indexe vos photos (visages, lieux, recherche par contenu).
 	**Paperless-ngx**	Votre gestionnaire de PDF et documents : lit automatiquement le texte (OCR) et classe vos factures/courriers.
-4. **L'Infrastructure**	**Docker** (+ Portainer / Dockge)	Le cadre qui fait tourner proprement tous ces services sur le même mini PC sans qu'ils se marchent dessus.
+5. **L'Infrastructure**	**Docker** (+ Portainer / Dockge)	Le cadre qui fait tourner proprement tous ces services sur le même mini PC sans qu'ils se marchent dessus.
 (ce qu'on oublie souvent)	**Tailscale ou Nginx** Proxy Manager	L'accès sécurisé (HTTPS) pour accéder à tout depuis l'extérieur et débloquer le micro dans le navigateur.
 
 
