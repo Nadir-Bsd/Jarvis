@@ -1,5 +1,7 @@
 ajout des ellements pertinents:
 
+openClaw est en bare metal car il devra naviger directement dans le PC pour les fichiers, photos, automatisations ect
+
 pas de openClaw sur mon mini pc car trop peux de ram et de puissance (produit d'appel)
 
 si mini pc + puissant ajout de openClaw.
