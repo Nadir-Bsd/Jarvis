@@ -175,4 +175,10 @@ Solution 2 : Passer par votre compte Enki (si vous avez une box Enki ou une ampo
 
 
 
-Étape 1 : Récupérer votre « Code utilisateur » sur le téléphone   Ouvrez votre application Tuya Smart (ou Smart Life).   Allez dans l'onglet Moi (en bas à droite), puis touchez la roue crantée ⚙️ en haut à droite.   Entrez dans Compte et sécurité (Account and Security).   Tout en bas, notez votre Code utilisateur (User Code).   Étape 2 : Ajouter l'intégration dans Home Assistant   (L'idéal est d'ouvrir Home Assistant sur un ordinateur ou une tablette afin de pouvoir scanner le QR code avec votre téléphone.)   Allez dans Paramètres → Appareils et services.Cliquez sur + Ajouter une intégration (en bas à droite) et cherchez Tuya.Saisissez votre Code utilisateur et validez : un QR code s'affiche à l'écran.Étape 3 : Scanner le QR code   Revenez sur l'écran d'accueil de l'application Tuya Smart / Smart Life.   Touchez le + en haut à droite, puis choisissez Scanner.   Scannez le QR code affiché sur Home Assistant et confirmez la connexion.   
+Étape 1 : Récupérer votre « Code utilisateur » sur le téléphone   Ouvrez votre application Tuya Smart (ou Smart Life).   Allez dans l'onglet Moi (en bas à droite), puis touchez la roue crantée ⚙️ en haut à droite.   Entrez dans Compte et sécurité (Account and Security).   Tout en bas, notez votre Code utilisateur (User Code).   
+Étape 2 : Ajouter l'intégration dans Home Assistant   (L'idéal est d'ouvrir Home Assistant sur un ordinateur ou une tablette afin de pouvoir scanner le QR code avec votre téléphone.)   Allez dans Paramètres → Appareils et services.Cliquez sur + Ajouter une intégration (en bas à droite) et cherchez Tuya.Saisissez votre Code utilisateur et validez : un QR code s'affiche à l'écran.
+Étape 3 : Scanner le QR code   Revenez sur l'écran d'accueil de l'application Tuya Smart / Smart Life.   Touchez le + en haut à droite, puis choisissez Scanner.   Scannez le QR code affiché sur Home Assistant et confirmez la connexion.   
+
+
+sur home assistant il y a des tournur de phrase bien special pour faire les chosses expl:
+« stop la lampe » Le verbe « stop » est réservé aux volets ou lecteurs multimédias ; Assist cherche donc un appareil de ce type. « Éteins la lampe » ou « Coupe la lampe »
