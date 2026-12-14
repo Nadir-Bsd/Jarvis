@@ -200,3 +200,10 @@ Solution 2 : Passer par votre compte Enki (si vous avez une box Enki ou une ampo
 
 sur home assistant il y a des tournur de phrase bien special pour faire les chosses expl:
 « stop la lampe » Le verbe « stop » est réservé aux volets ou lecteurs multimédias ; Assist cherche donc un appareil de ce type. « Éteins la lampe » ou « Coupe la lampe »
+
+
+
+
+Oui, passez directement par Ollama pour Home Assistant. Contrairement à ce qu'on pourrait penser, relier Home Assistant à Open WebUI ne permet pas de retrouver vos conversations vocales dans l'historique d'Open WebUI ni de reprendre un fil écrit à la voix (l'API reste sans mémoire d'historique). Passer par Open WebUI n'a d'intérêt que si vous voulez interroger vos propres documents (RAG) ou la recherche web à la voix ; pour faire simple, la connexion directe Home Assistant → Ollama est native, plus rapide et mieux adaptée au contrôle domotique. Gardez simplement Open WebUI (sur le port 3000) pour vos discussions écrites classiques.   
+
+
