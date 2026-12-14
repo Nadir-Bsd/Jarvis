@@ -208,4 +208,7 @@ sur home assistant il y a des tournur de phrase bien special pour faire les chos
 Oui, passez directement par Ollama pour Home Assistant. Contrairement à ce qu'on pourrait penser, relier Home Assistant à Open WebUI ne permet pas de retrouver vos conversations vocales dans l'historique d'Open WebUI ni de reprendre un fil écrit à la voix (l'API reste sans mémoire d'historique). Passer par Open WebUI n'a d'intérêt que si vous voulez interroger vos propres documents (RAG) ou la recherche web à la voix ; pour faire simple, la connexion directe Home Assistant → Ollama est native, plus rapide et mieux adaptée au contrôle domotique. Gardez simplement Open WebUI (sur le port 3000) pour vos discussions écrites classiques.   
 
 
+il faut mettre satelite en bare metal sur le mini PC et les different micros pour qu'ils soit visible dans HA et pour qu'il utilise le bon wakeWord
+
+
 faire attention au config des navigateur qui peuvent blocker les micro et\ou haut parleur.
