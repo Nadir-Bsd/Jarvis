@@ -37,7 +37,8 @@ services:
       - PUID=1001
       - PGID=1001
       - TZ=Europe/Paris
-      - WHISPER_MODEL=small-int8
+      - WHISPER_MODEL=medium-int8
+      - WHISPER_BEAM=5
       - WHISPER_LANG=fr
     restart: unless-stopped
 
