@@ -27,3 +27,17 @@ Si vous avez déclenché le wake word par erreur et que le micro est en train d'
 
 À la voix (matériel spécifique requis) : Pour pouvoir dire « Stop » pendant que l'assistant parle, il faut un satellite matériel avec annulation d'écho (AEC), comme le Home Assistant Voice Preview Edition ou un boîtier ESP32-S3 sous ESPHome. 
 Ce matériel garde une écoute locale active pour le mot « Stop » même quand le haut-parleur joue.
+
+
+
+
+Par défaut, les capteurs d'une nouvelle intégration ne sont pas toujours visibles par l'assistant vocal. Pour les activer :
+
+    Allez dans Paramètres - Assistants vocaux - onglet Exposer (Expose).
+
+    Cliquez sur Exposer des entités (en bas à droite), recherchez Immich et cochez les capteurs que vous voulez interroger (photos, vidéos, espace disque), puis validez.
+
+    Relancez l'une des questions ci-dessus dans Assist.
+
+Vérification : Les entités Immich apparaissent dans la liste des entités exposées et votre assistant lit leurs valeurs sans erreur.
+<img width="600" height="718" alt="image" src="https://github.com/user-attachments/assets/6b8d8687-3b50-45a2-8875-8e054877989c" />
