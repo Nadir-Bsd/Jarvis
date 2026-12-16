@@ -215,3 +215,6 @@ faire attention au config des navigateur qui peuvent blocker les micro et\ou hau
 
 
 Vérification : Grâce à --debug, vous devriez voir apparaître des lignes de détection dès que vous prononcez le mot-clé. Si cela se déclenche trop facilement sur des bruits parasites, remontez --threshold à 0.35 ou 0.4 ; si cela ne suffit toujours pas, descendez à 0.25. Une fois le bon réglage trouvé, vous pourrez retirer --debug et docker logs -f openwakeword.
+
+
+À la voix (matériel spécifique requis) : Pour pouvoir dire « Stop » pendant que l'assistant parle, il faut un satellite matériel avec annulation d'écho (AEC), comme le Home Assistant Voice Preview Edition ou un boîtier ESP32-S3 sous ESPHome. Ce matériel garde une écoute locale active pour le mot « Stop » même quand le haut-parleur joue.
