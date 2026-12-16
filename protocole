@@ -10,3 +10,20 @@ Activez l'option Contrôler Home Assistant dans la configuration de l'intégrati
 1 min.Allez dans Paramètres → Assistants vocaux, ouvrez HOME (ou créez un second assistant dédié à l'IA). 
 Assignez faster-whisper en reconnaissance vocale, piper en synthèse vocale et openwakeword en mot de réveil, puis choisissez Home Assistant ou Ollama comme agent de conversation avant de cliquer sur Mettre à jour.
 Vérification : Tous les moteurs restent enregistrés dans la fiche de l'assistant, et un test depuis l'application mobile Home Assistant déclenche une réponse vocale via Piper.
+
+
+Arrêter juste après le wake word (avant qu'Ollama ne génère une réponse)
+
+Si vous avez déclenché le wake word par erreur et que le micro est en train d'écouter :
+
+    Bloquer l'envoi à Ollama avec un mot-clé (« Annule » / « Stop ») : Home Assistant vérifie toujours vos phrases locales avant d'envoyer le texte à Ollama.
+
+        Dans Home Assistant, allez dans Paramètres > Automatisations et scènes > Créer une automatisation.
+
+        En Déclencheur, choisissez Phrase (Sentence) et ajoutez : annule, stop, laisse tomber.
+
+        Dans Actions, ajoutez Définir la réponse de conversation (Set conversation response) et laissez le texte vide (ou mettez simplement OK).
+        Vérification : Dites votre wake word suivi de « Annule » — Home Assistant intercepte la commande immédiatement sans solliciter Ollama.
+
+À la voix (matériel spécifique requis) : Pour pouvoir dire « Stop » pendant que l'assistant parle, il faut un satellite matériel avec annulation d'écho (AEC), comme le Home Assistant Voice Preview Edition ou un boîtier ESP32-S3 sous ESPHome. 
+Ce matériel garde une écoute locale active pour le mot « Stop » même quand le haut-parleur joue.
