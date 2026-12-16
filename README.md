@@ -211,4 +211,4 @@ Oui, passez directement par Ollama pour Home Assistant. Contrairement à ce qu'o
 il faut mettre satelite en bare metal sur le mini PC et les different micros pour qu'ils soit visible dans HA et pour qu'il utilise le bon wakeWord
 
 
-faire attention au config des navigateur qui peuvent blocker les micro et\ou haut parleur.
+faire attention au config des navigateur qui peuvent blocker les micro et\ou haut parleur mais j'ai reussi a faire en sort que meme quand le pc est en veille il repond au wake words.
