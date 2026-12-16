@@ -63,7 +63,7 @@ services:
       - "10400:10400"
     volumes:
       - /mnt/storage/openwakeword:/data
-    command: --preload-model 'ok_nabu' --preload-model 'hey_jarvis' --custom-model-dir /data
+    command: --preload-model 'hey_jarvis' --threshold 0.5 --trigger-level 1 --custom-model-dir /data
     restart: unless-stopped
 
   open-webui:
