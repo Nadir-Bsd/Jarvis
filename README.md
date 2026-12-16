@@ -221,3 +221,5 @@ Vérification : Grâce à --debug, vous devriez voir apparaître des lignes de d
 
 
 Voici ce qu'elle fait exactement et pourquoi vous ne craignez rien en la laissant sur false :Ce que ça désactive : L'option security.mixed_content.upgrade_display_content force uniquement les images, vidéos et sons (le « contenu passif ») à passer en https:// quand une page essaie de les charger en http://.   Ce qui reste 100 % protégé : Firefox continue de bloquer tout le contenu réellement dangereux (scripts JavaScript, formulaires, mots de passe, sites bancaires, téléchargements malveillants). Vos protections principales (block_active_content et la protection contre les sites malveillants) sont toujours actives.Le seul inconvénient : Si vous visitez un vieux site web externe mal configuré qui mélange HTTPS et images en HTTP, Firefox affichera ces images en HTTP au lieu de les bloquer.
+<img width="2438" height="200" alt="image" src="https://github.com/user-attachments/assets/50fab59a-3952-429e-84aa-08e0eaa6dfc6" />
+
