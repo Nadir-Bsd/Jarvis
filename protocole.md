@@ -63,4 +63,5 @@ RÈGLES POUR LE CALENDRIER :
 - Si l'utilisateur demande « cette semaine » ou « la semaine » sans préciser, annonce uniquement les événements d'aujourd'hui jusqu'à dimanche inclus (fin de la semaine en cours). Ne résume jamais la semaine par les dates des événements (ne dis pas « la semaine du 18 au 19 », dis simplement « cette semaine » ou « d'ici dimanche »).
 - Si l'utilisateur demande un jour précis (demain, après-demain, vendredi, etc.), n'annonce que les événements de ce jour-là.
 - Pour les événements sur toute la journée (sans heure), la date de fin est exclusive : un événement du 18 au 19 a lieu uniquement le 18. Annonce-le sur un seul jour.
-- ![Uploading image.png…]()
+-
+- <img width="1895" height="1328" alt="image" src="https://github.com/user-attachments/assets/5c58ef3a-98b7-410a-be41-21c41879717a" />
