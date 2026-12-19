@@ -7,3 +7,15 @@ Ouvrir la page des mots de passe d'application Google : s'assurer que la Validat
 Générer le mot de passe d'application : dans Nom de l'appli, saisir Paperless-ngx (ou un autre libellé), cliquer sur Créer, puis copier immédiatement le code de 16 caractères généré et retirer les espaces entre les blocs. Ce code ne sera généralement plus réaffiché après fermeture de la fenêtre ; il remplace ton mot de passe Google habituel et ne doit pas être partagé.
 
 Créer, tester et enregistrer le compte dans Paperless-ngx : retourner dans Courriel → Comptes de messagerie → Créer un nouveau compte de messagerie, remplir les paramètres ci-dessous, cliquer sur Tester pour vérifier que la connexion réussit, puis cliquer sur Enregistrer.
+
+Créer la règle d'import complet des PDF et vérifierAjouter la règle : sous Règles de courriel, clique sur + Ajouter une règle, remplis les champs selon le mémo ci-dessous, puis clique sur Enregistrer.Vérification : la règle apparaît dans le tableau Règles de courriel avec son Ordre de tri à 1, son Compte sur Paperless-ngx et son État actif.Lancer le traitement : clique sur Traiter les courriels dans le bloc Comptes de messagerie pour lancer la récupération sans attendre la tâche automatique.
+
+Vérification : le compteur Processed Mail de la règle s'incrémente progressivement.   Contrôler l'avancement et le résultat : ouvre Tâches en bas à gauche pour suivre la file d'attente d'OCR (et Journaux en cas d'erreur), puis vérifie dans Gmail et dans Documents que tout se range comme prévu.
+
+Vérification : les fichiers PDF apparaissent dans Documents sans erreur bloquante dans Tâches, les e-mails contenant un PDF passent d'INBOX vers le libellé Import_Initial dans Gmail, et les e-mails sans PDF restent dans INBOX.
+
+Points de vigilance à noter dans ton protocoleOrdre de lecture sur une grosse boîte : sur un historique de plusieurs milliers de messages, IMAP traite généralement les e-mails du plus ancien au plus récent. Si tu veux voir tes PDF récents immédiatement, passe temporairement Âge maximum (jours) à 30, lance Traiter les courriels, puis élargis à nouveau la période.
+
+E-mails utiles sans PDF (ex. suivi de colis HTML) : laisse la règle globale sur les pièces jointes pour éviter d'aspirer des milliers de newsletters et notifications. Pour garder un message précis, utilise Ctrl + P → Enregistrer au format PDF puis dépose-le dans Paperless-ngx. Si tu veux automatiser ce cas plus tard, il faudra une 2e règle sur un libellé dédié (ou un expéditeur précis) en mode .eml sans *.pdf — ce qui requiert généralement l'installation et l'activation de Gotenberg et Apache Tika.   
+
+Après le premier grand import : pense à désactiver cette règle de balayage massif (ou à la remplacer par une règle plus ciblée sur un libellé Gmail dédié) si tu préfères que tes nouveaux e-mails contenant un PDF restent dans INBOX au quotidien.
