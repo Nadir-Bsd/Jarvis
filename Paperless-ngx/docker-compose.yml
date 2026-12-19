@@ -1,1 +1,31 @@
+name: paperless
+
+services:
+  paperless-redis:
+    image: redis:7-alpine
+    container_name: paperless_redis
+    restart: unless-stopped
+
+  paperless:
+    image: ghcr.io/paperless-ngx/paperless-ngx:latest
+    container_name: paperless_server
+    depends_on:
+      - paperless-redis
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/usr/src/paperless/data
+      - ./media:/usr/src/paperless/media
+      - ./export:/usr/src/paperless/export
+      - ./consume:/usr/src/paperless/consume
+    environment:
+      PAPERLESS_REDIS: redis://paperless-redis:6379
+      PAPERLESS_SECRET_KEY: CEcEKZmFuQfjOtdvHO2ZnYVcqcZnDI5OvGWrgF1KNxBD5WE83VFmodADNI8Z0A4_M3VJkeXF54-ObiXGpoE4Mw
+      PAPERLESS_URL: http://192.168.1.94:8000
+      PAPERLESS_TIME_ZONE: Europe/Paris
+      PAPERLESS_OCR_LANGUAGE: fra+eng
+      PAPERLESS_TASK_WORKERS: 2
+      USERMAP_UID: 1000
+      USERMAP_GID: 1000
+    restart: unless-stopped
 
