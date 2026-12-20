@@ -65,3 +65,6 @@ RÈGLES POUR LE CALENDRIER :
 - Pour les événements sur toute la journée (sans heure), la date de fin est exclusive : un événement du 18 au 19 a lieu uniquement le 18. Annonce-le sur un seul jour.
 -
 - <img width="1895" height="1328" alt="image" src="https://github.com/user-attachments/assets/5c58ef3a-98b7-410a-be41-21c41879717a" />
+
+ExecStart=/home/b/wyoming-satellite/.venv/bin/python3 script/run --name "OptiPlex Satellite" --uri "tcp://0.0.0.0:10700" --mic-command "arecord -D default -r 16000 -c 1 -f S16_LE -t raw" --snd-command "pw-cat -p --raw --rate 22050 --channels 1 --format s16 -" --awake-wav "so>
+
