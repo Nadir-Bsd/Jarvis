@@ -33,3 +33,17 @@ un gestionaire de MPD
 un gestionaire de VOD surveillance 
 une Radio FAIT!
 une IA conversationnel FAIT!
+
+
+
+| Contrainte | Ce qui coince aujourd'hui | La solution « Produit » |
+| :--- | :--- | :--- |
+| **Stabilité / MAJ** | Tes conteneurs utilisent le tag `:latest` (`paperless-ngx:latest`, `ollama:latest`). Une MAJ automatique peut tout casser chez tes clients du jour au lendemain. | **Épingle chaque version** (`v2.14.7`, etc.). Tu testes la nouvelle version sur ton mini-PC de dev, puis tu la pousses sur la flotte. |
+| **MAJ & Maintenance Remote** | Pas d'outil de gestion de flotte visible. | **Headscale** (serveur VPN auto-hébergé compatible Tailscale) + **Ansible** ou **Komodo** (ex-Monitor). Chaque box se connecte à ton serveur de maintenance sans rien ouvrir sur la box internet du client. |
+| **Sécurité Béton** | Ports exposés directement sur `0.0.0.0` (`8000`, `3000`, `2283`, `11434`). | **Réseau Docker interne** : aucun port ouvert sur l'hôte sauf un **Reverse Proxy** (Caddy ou Traefik) en HTTPS local. Les conteneurs se parlent uniquement entre eux en interne. |
+| **Plug & Play / Design** | Plusieurs interfaces séparées (HA, Paperless, Immich, Open-WebUI) et tokens à copier à la main. | **Home Assistant comme interface unique** (avec thème custom) + un **script de premier démarrage (Onboarding)** qui génère les mots de passe aléatoires et les tokens API tout seul au déballage. |
+
+Le point sur les licences (à vérifier tôt)
+
+La quasi-totalité de ta stack actuelle (Home Assistant, Paperless-ngx, Ollama, Immich, Whisper, Piper) est sous licences permissives ou GPL/AGPL (attention simplement à bien respecter les obligations de l'AGPL pour Immich/Open-WebUI si tu modifies leur code source, ou privilégier la configuration pure sans modifier le code).
+Pour bien dimensionner l'architecture de ta box (et notamment le choix des modèles Ollama + le chiffrement), quelle est la configuration matérielle (CPU, RAM, GPU/NPU) du mini-PC que tu comptes vendre ?
