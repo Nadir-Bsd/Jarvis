@@ -46,4 +46,3 @@ une IA conversationnel FAIT!
 Le point sur les licences (à vérifier tôt)
 
 La quasi-totalité de ta stack actuelle (Home Assistant, Paperless-ngx, Ollama, Immich, Whisper, Piper) est sous licences permissives ou GPL/AGPL (attention simplement à bien respecter les obligations de l'AGPL pour Immich/Open-WebUI si tu modifies leur code source, ou privilégier la configuration pure sans modifier le code).
-Pour bien dimensionner l'architecture de ta box (et notamment le choix des modèles Ollama + le chiffrement), quelle est la configuration matérielle (CPU, RAM, GPU/NPU) du mini-PC que tu comptes vendre ?
