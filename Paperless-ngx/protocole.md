@@ -19,3 +19,16 @@ Points de vigilance à noter dans ton protocoleOrdre de lecture sur une grosse b
 E-mails utiles sans PDF (ex. suivi de colis HTML) : laisse la règle globale sur les pièces jointes pour éviter d'aspirer des milliers de newsletters et notifications. Pour garder un message précis, utilise Ctrl + P → Enregistrer au format PDF puis dépose-le dans Paperless-ngx. Si tu veux automatiser ce cas plus tard, il faudra une 2e règle sur un libellé dédié (ou un expéditeur précis) en mode .eml sans *.pdf — ce qui requiert généralement l'installation et l'activation de Gotenberg et Apache Tika.   
 
 Après le premier grand import : pense à désactiver cette règle de balayage massif (ou à la remplacer par une règle plus ciblée sur un libellé Gmail dédié) si tu préfères que tes nouveaux e-mails contenant un PDF restent dans INBOX au quotidien.
+
+
+Récupérer ton Token API Paperless
+    Ouvre Paperless dans ton navigateur (http://IP_DE_TON_SERVEUR:8000).
+    Clique sur ton nom d'utilisateur en haut à droite → My Profile.
+    Dans la section Auth Token, copie la clé affichée (ou clique sur le bouton de régénération si le champ est vide).
+    Vérification : Tu as une chaîne alphanumérique d'environ 40 caractères copiée dans ton presse-papiers.
+
+Connecter l'intégration Paperless-ngx à Home Assistant
+    Dans Home Assistant, va dans Paramètres → Appareils et services → + Ajouter une intégration.
+    Recherche Paperless-ngx (si elle n'apparaît pas nativement dans ta version, installe-la d'abord via HACS).
+    Entre l'URL http://IP_DE_TON_SERVEUR:8000 et ton Token API récupéré à l'étape 1.
+    Vérification : L'appareil Paperless-ngx apparaît avec des entités du type sensor.paperless_documents_total ou sensor.paperless_documents_inbox.
