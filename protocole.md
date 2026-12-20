@@ -68,3 +68,14 @@ RÈGLES POUR LE CALENDRIER :
 
 ExecStart=/home/b/wyoming-satellite/.venv/bin/python3 script/run --name "OptiPlex Satellite" --uri "tcp://0.0.0.0:10700" --mic-command "arecord -D default -r 16000 -c 1 -f S16_LE -t raw" --snd-command "pw-cat -p --raw --rate 22050 --channels 1 --format s16 -" --awake-wav "so>
 
+
+si on veut tester des nouveaux models on doit les DL sur Ollama.
+<img width="1876" height="171" alt="image" src="https://github.com/user-attachments/assets/61d49b7b-e2e1-4412-8c73-2bd702443028" />
+
+puis les co a HA 
+<img width="1315" height="707" alt="image" src="https://github.com/user-attachments/assets/87d05f57-bb43-47de-b2c6-6d8739c90cb1" />
+<img width="676" height="1270" alt="image" src="https://github.com/user-attachments/assets/c7972fee-442b-4085-95a1-1292a9dfc272" />
+
+
+<img width="1578" height="1322" alt="image" src="https://github.com/user-attachments/assets/ad5b6601-3c77-4686-85b1-184dbb588dde" />
+
