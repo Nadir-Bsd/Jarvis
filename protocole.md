@@ -76,6 +76,11 @@ puis les co a HA
 <img width="1315" height="707" alt="image" src="https://github.com/user-attachments/assets/87d05f57-bb43-47de-b2c6-6d8739c90cb1" />
 <img width="676" height="1270" alt="image" src="https://github.com/user-attachments/assets/c7972fee-442b-4085-95a1-1292a9dfc272" />
 
-
+ensuite on créer un assisant (avec le nouveau model)
 <img width="1578" height="1322" alt="image" src="https://github.com/user-attachments/assets/ad5b6601-3c77-4686-85b1-184dbb588dde" />
+
+et on le choisi dans le satelite
+<img width="1308" height="712" alt="image" src="https://github.com/user-attachments/assets/b09c9db6-1009-459b-9f84-240ee9303aa2" />
+<img width="1318" height="875" alt="image" src="https://github.com/user-attachments/assets/eca9c48a-2cc1-4b5e-8c4c-74747c6dcca6" />
+
 
