@@ -46,3 +46,11 @@ une IA conversationnel FAIT!
 Le point sur les licences (à vérifier tôt)
 
 La quasi-totalité de ta stack actuelle (Home Assistant, Paperless-ngx, Ollama, Immich, Whisper, Piper) est sous licences permissives ou GPL/AGPL (attention simplement à bien respecter les obligations de l'AGPL pour Immich/Open-WebUI si tu modifies leur code source, ou privilégier la configuration pure sans modifier le code).
+
+
+| Solution | Full Local | Scalable (logiciel & légal) | MAJ & Maintenance Remote | Facilement changeable |
+| :--- | :--- | :--- | :--- | :--- |
+| **Micro-MCP ciblés (Docker)** | **Oui** (100 % réseau interne) | **Excellent** (code propriétaire ou MIT, 0 € de licence par box) | **Excellent** (conteneurs de ~30-50 Mo, MAJ ciblée par service) | **Excellent** (LLM et outils totalement indépendants) |
+| **n8n** | Oui | **Mauvais** (licence OEM/Enterprise coûteuse pour un produit vendu) | Moyen (workflows à migrer sans casser les configs clients) | Bon |
+| **LoRA** | Oui | Bon | **Moyen à mauvais** (fichiers lourds si fusionné, dépendance à la version du moteur) | **Mauvais** (à ré-entraîner dès que tu changes de modèle ou d'outil) |
+| **Code Mode** | Difficile (demande un gros modèle local fiable en code) | Moyen (sandbox de sécurité complexe à maintenir sur une flotte) | Bon | Bon |
