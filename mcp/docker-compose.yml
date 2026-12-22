@@ -7,7 +7,7 @@ services:
       - "5000:5000"
     environment:
       - PAPERLESS_URL=http://192.168.1.94:8000
-      - PAPERLESS_TOKEN=123693d1100a31b79a08ec1995ff8f7ec5ad3059
+      - PAPERLESS_TOKEN=VOTRE_TOKEN_PAPERLESS
       - PAPERLESS_OUTBOX_DIR=/home/mcp/outbox
     volumes:
       - mcp_outbox:/home/mcp/outbox
