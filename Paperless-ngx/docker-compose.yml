@@ -20,7 +20,7 @@ services:
       - ./consume:/usr/src/paperless/consume
     environment:
       PAPERLESS_REDIS: redis://paperless-redis:6379
-      PAPERLESS_SECRET_KEY: CEcEKZmFuQfjOtdvHO2ZnYVcqcZnDI5OvGWrgF1KNxBD5WE83VFmodADNI8Z0A4_M3VJkeXF54-ObiXGpoE4Mw
+      PAPERLESS_SECRET_KEY: TOKEN_URLSAFE(64)
       PAPERLESS_URL: http://192.168.1.94:8000
       PAPERLESS_TIME_ZONE: Europe/Paris
       PAPERLESS_OCR_LANGUAGE: fra+eng
