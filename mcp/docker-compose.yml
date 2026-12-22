@@ -1,1 +1,28 @@
+services:
+  paperless-mcp:
+    image: ghcr.io/barryw/paperlessmcp:latest
+    container_name: paperless-mcp
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      - PAPERLESS_URL=http://192.168.1.94:8000
+      - PAPERLESS_TOKEN=123693d1100a31b79a08ec1995ff8f7ec5ad3059
+      - PAPERLESS_OUTBOX_DIR=/home/mcp/outbox
+    volumes:
+      - mcp_outbox:/home/mcp/outbox
 
+  imap-mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile.imap
+    container_name: imap-mcp
+    restart: unless-stopped
+    ports:
+      - "8081:8081"
+    volumes:
+      - ./config.env:/config.env:ro
+      - mcp_outbox:/home/mcp/outbox:ro
+
+volumes:
+  mcp_outbox:
