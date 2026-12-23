@@ -9,6 +9,8 @@ services:
       - PAPERLESS_URL=http://192.168.1.94:8000
       - PAPERLESS_TOKEN=VOTRE_TOKEN_PAPERLESS
       - PAPERLESS_OUTBOX_DIR=/home/mcp/outbox
+      - MAX_PAGE_SIZE=3
+      - MAX_INLINE_BASE64_BYTES=0
     volumes:
       - mcp_outbox:/home/mcp/outbox
 
