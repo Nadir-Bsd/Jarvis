@@ -93,3 +93,105 @@ Sur un mini PC de 24 Go tournant uniquement sur un CPU modeste, il n'existe pas 
 3. **Le *Programmatic Tool Calling* (*CodeAct*)** est l'architecture la plus cohérente pour optimiser le CPU et la mémoire, mais elle bute sur la frontière de capacité des modèles légers : **plus le modèle est assez petit pour être rapide sur CPU, moins il est fiable pour générer le script sans erreur du premier coup.**
 
 L'enjeu sur ce type de machine consiste donc à trouver le point d'équilibre exact — généralement autour d'un modèle spécialisé en code de taille intermédiaire (7B à 8B très bien quantifié) couplé à des outils ultra-simplifiés et strictement encadrés.
+
+
+
+____________________________________________________________________________________________________________________________________________________________________
+
+
+
+# Architecture d'un Agent IA Local : Vitesse $O(1)$ vs Polyvalence & Scaling
+
+Ce document analyse le dilemme principal d'une stack IA locale sur matériel modeste : comment obtenir la rapidité d'exécution d'un script spécialisé ($O(1)$) sans perdre la capacité à répondre aux demandes imprévues de l'utilisateur ni exploser la charge de maintenance lorsque de nouveaux services (Paperless, IMAP, Home Assistant, Immich, etc.) sont ajoutés.
+
+---
+
+## Tableau comparatif
+
+| Approche | Taille du prompt | Nb d'appels LLM | Polyvalence | Maintenance humaine | Exigence modèle local |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **1. Scripts codés à la main** | $O(1)$ | 0 ou 1 | Faible | Élevée | Très faible (1B–3B) |
+| **2. Tous les MCP en direct** | $O(n)$ | 3 à 6+ | Totale | Nulle | Moyenne (8B+) |
+| **3. Meta-MCP (Tool Search)** | $O(1)$ | 2 à 4 | Totale | Faible | Moyenne (7B–8B) |
+| **4. Code Mode (Sandbox PTC)** | $O(1)$ | 1 à 2 | Totale | Faible | Plus haute (7B–14B code) |
+| **5. Hybride + Cristallisation** | $O(1)$ | 0–1 (fréquent) / 2+ (rare) | Totale | Progressive | Adaptative |
+
+---
+
+## Détail des options (Pour & Contre)
+
+### Option 1 : Scripts préconstruits / Outils "Macro" ($O(1)$ strict)
+Regrouper une chaîne d'actions précise (ex. *chercher dans Paperless + télécharger PDF + créer brouillon IMAP*) dans un seul outil ou une automatisation Home Assistant.
+
+* **Pour :**
+  * Ultra-rapide et déterministe (0 ou 1 seul appel LLM).
+  * Fonctionne très bien même avec de très petits modèles locaux (1B–4B).
+  * Zéro fuite de données volumineuses (PDF, gros JSON) dans le contexte du LLM.
+* **Contre :**
+  * Ne couvre que les scénarios anticipés à l'avance.
+  * Charge de maintenance qui grandit à chaque nouveau besoin utilisateur.
+  * Ne passe pas à l'échelle si l'utilisateur veut combiner librement plusieurs services.
+
+---
+
+### Option 2 : Tous les serveurs MCP exposés en direct ($O(n)$)
+Brancher directement `paperless-mcp`, `imap-mcp`, Home Assistant, Immich, etc., sur Open WebUI.
+
+* **Pour :**
+  * Polyvalence maximale immédiate, aucune logique métier à coder à l'avance.
+  * Ajout d'un nouveau service en quelques minutes.
+* **Contre :**
+  * **MCP Bloat :** le prompt système grossit à chaque nouvel outil (souvent 2 000 à 5 000+ tokens), ce qui rallonge fortement le temps de *prefill* sur un PC modeste.
+  * Nécessite 3 à 6 allers-retours complets du LLM pour une tâche multi-étapes.
+  * Plus il y a d'outils, plus les petits modèles locaux font d'erreurs de *tool-calling*.
+
+---
+
+### Option 3 : Meta-MCP / "Tool Search" (Contexte en $O(1)$)
+Intercaler un proxy MCP qui n'expose au LLM que **2 outils fixes**, quel que soit le nombre de services derrière : `search_tools(besoin)` (recherche locale BM25/embeddings) et `call_tool(nom, params)`.
+
+* **Pour :**
+  * Taille du prompt système strictement constante ($O(1)$), même avec 200 outils derrière.
+  * Polyvalence totale et ajout de nouveaux services (Immich, calendrier, etc.) sans alourdir le LLM.
+  * Compatible avec tes serveurs MCP existants sans tout réécrire.
+* **Contre :**
+  * Ajoute une étape de recherche d'outil, donc reste à 2–4 appels LLM pour une tâche complexe.
+  * Dépend de la qualité des descriptions d'outils pour que `search_tools` trouve le bon outil du premier coup.
+
+---
+
+### Option 4 : Code Mode / Sandbox PTC (Appels LLM en $O(1)$)
+Donner au LLM **un seul outil** (`run_python`) dans un conteneur isolé où tes services sont exposés comme de simples fonctions Python (`paperless.search()`, `imap.create_draft()`, etc.). Le LLM écrit un mini-script à la volée pour répondre à n'importe quelle demande.
+
+* **Pour :**
+  * Réduit les tâches complexes et imprévues à **1 seul appel LLM** ($O(1)$ en contexte et en nombre d'appels).
+  * Permet des opérations impossibles en MCP classique (boucles, calculs, filtres sur plusieurs documents) sans faire transiter les données dans le LLM.
+  * Scaling naturel : ajouter un service revient à ajouter un petit module Python dans la sandbox.
+* **Contre :**
+  * Exige un modèle local bon en génération de code Python (souvent 7B–14B minimum).
+  * Demande une vraie isolation de sécurité (conteneur sans accès réseau libre, pas d'actions destructrices comme `delete()` ou `send_email()`).
+  * Si le script généré contient une erreur, un 2e appel LLM est nécessaire pour corriger.
+
+---
+
+### Option 5 : Architecture Hybride + Cristallisation progressive (Recommandée)
+Combiner une **voie rapide $O(1)$** (routeur léger par intents HA ou embeddings en < 50 ms) pour les 80 % de demandes récurrentes, et une **voie polyvalente** (Option 3 ou 4) pour les 20 % d'imprévus.
+
+* **Principe de cristallisation :** ne rien coder à l'avance. Laisser la voie polyvalente absorber les nouvelles demandes, et ne transformer une séquence en script $O(1)$ qu'à partir du moment où elle revient réellement plusieurs fois par mois.
+* **Pour :**
+  * Meilleur compromis vitesse / polyvalence / temps de maintenance.
+  * La machine reste ultra-réactive au quotidien tout en restant capable de tout faire.
+* **Contre :**
+  * Un peu plus de plomberie initiale pour mettre en place le routeur entre voie rapide et voie polyvalente.
+
+---
+
+## Questions clés pour trancher
+
+Avant de choisir et d'implémenter une architecture, voici les questions à se poser :
+
+1. **Capacité du modèle local :** Quel modèle tourne actuellement sur Ollama (taille en milliards de paramètres, quantification, CPU vs GPU) ? Est-il assez fiable pour écrire du Python propre (*Code Mode*) ou vaut-il mieux rester sur du JSON simple (*Meta-MCP*) ?
+2. **Temps de latence acceptable :** Quel temps d'attente maximum est tolérable pour une commande vocale (Home Assistant) vs une demande écrite (Open WebUI) ?
+3. **Niveau de sécurité souhaité :** Quelles actions doivent être strictement interdites à l'IA (envoi direct de mail, suppression de documents Paperless, modification de fichiers) pour limiter les risques en *Code Mode* ou en *MCP* ?
+4. **Fréquence des cas d'usage :** Quels sont les 2 ou 3 workflows qui reviennent vraiment toutes les semaines (candidats immédiats à la voie rapide $O(1)$) par rapport aux demandes ponctuelles ?
+5. **Évolution prévue de la stack :** Quels autres services comptes-tu connecter prochainement (Immich, calendrier, domotique avancée, gestion financière) ? Plus la liste est longue, plus le *Meta-MCP* ou le *Code Mode* devient indispensable.
