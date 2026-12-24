@@ -160,7 +160,7 @@ Intercaler un proxy MCP qui n'expose au LLM que **2 outils fixes**, quel que soi
 
 ---
 
-### Option 4 : Code Mode / Sandbox PTC (Appels LLM en $O(1)$)
+### Option 4 : Code Mode / Sandbox PTC (Appels LLM en $O(1)$) A combiner avec le MoE et le stockage des poids en SSD
 Donner au LLM **un seul outil** (`run_python`) dans un conteneur isolé où tes services sont exposés comme de simples fonctions Python (`paperless.search()`, `imap.create_draft()`, etc.). Le LLM écrit un mini-script à la volée pour répondre à n'importe quelle demande.
 
 * **Pour :**
